@@ -61,6 +61,8 @@ body.login-pf-page {
 .akzhol-logo {
     width: 84px;
     height: 84px;
+    object-fit: contain;
+    background: #fff;
     border-radius: 18px;
     box-shadow: 0 4px 12px #00000014;
 }
