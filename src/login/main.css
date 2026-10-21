@@ -217,6 +217,34 @@ body.login-pf-page {
     opacity: 0.6;
     cursor: not-allowed;
 }
+/* Buttons rendered as links (page-expired): same box as a submit button. */
+.akzhol-btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+    text-align: center;
+}
+.akzhol-btn-secondary {
+    width: 100%;
+    min-height: 50px;
+    background: #fff;
+    color: var(--akzhol-green-darker);
+    border: 1.5px solid var(--akzhol-green);
+    border-radius: var(--akzhol-radius-input);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.akzhol-btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+.akzhol-form-buttons--stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 .akzhol-social {
     display: flex;
     flex-direction: column;
