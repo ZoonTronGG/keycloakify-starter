@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { useIsPasswordRevealed } from "keycloakify/tools/useIsPasswordRevealed";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
@@ -28,10 +28,7 @@ function SocialIcon({ alias }: { alias: string }) {
                     fill="#4CAF50"
                     d="M24 44c5.1 0 9.7-1.7 13.3-4.6l-6.1-5.2c-2 1.4-4.5 2.2-7.2 2.2-5.7 0-10.5-3.9-12.2-9.1l-6 4.6C9.5 39.6 16.2 44 24 44z"
                 />
-                <path
-                    fill="#1976D2"
-                    d="M43.6 20.5H42V20.4H24v7.2h11.3c-.7 2-2 3.7-3.7 5l6.1 5.2C40.6 35.8 44 30.5 44 24c0-1.2-.1-2.4-.4-3.5z"
-                />
+                <path fill="#1976D2" d="M43.6 20.5H42V20.4H24v7.2h11.3c-.7 2-2 3.7-3.7 5l6.1 5.2C40.6 35.8 44 30.5 44 24c0-1.2-.1-2.4-.4-3.5z" />
             </svg>
         );
     }
@@ -58,6 +55,19 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
     const { msg, msgStr } = i18n;
 
     const [isLoginButtonDisabled, setIsLoginButtonDisabled] = useState(false);
+    // The provider link carries a one-time session code: a second tap while the first
+    // navigation is still loading (slow network) reaches Keycloak with a consumed code and
+    // lands on «Страница устарела». One tap per page load.
+    const [followedProvider, setFollowedProvider] = useState<string | undefined>(undefined);
+    // Back from the provider restores this page from the back-forward cache with the links
+    // still disabled; give them back (a stale code then gets the clear page-expired screen).
+    useEffect(() => {
+        const reenable = (event: PageTransitionEvent) => {
+            if (event.persisted) setFollowedProvider(undefined);
+        };
+        window.addEventListener("pageshow", reenable);
+        return () => window.removeEventListener("pageshow", reenable);
+    }, []);
 
     return (
         <Template
@@ -89,14 +99,21 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                                 <li key={p.alias}>
                                     <a
                                         id={`social-${p.alias}`}
-                                        className={`akzhol-social-btn akzhol-social-btn--${p.alias.toLowerCase()}`}
+                                        className={`akzhol-social-btn akzhol-social-btn--${p.alias.toLowerCase()}${
+                                            followedProvider !== undefined ? " akzhol-social-btn--pending" : ""
+                                        }`}
                                         href={p.loginUrl}
+                                        aria-disabled={followedProvider !== undefined}
+                                        onClick={event => {
+                                            if (followedProvider !== undefined) {
+                                                event.preventDefault();
+                                                return;
+                                            }
+                                            setFollowedProvider(p.alias);
+                                        }}
                                     >
                                         <SocialIcon alias={p.alias} />
-                                        <span
-                                            className="akzhol-social-name"
-                                            dangerouslySetInnerHTML={{ __html: kcSanitize(p.displayName) }}
-                                        />
+                                        <span className="akzhol-social-name" dangerouslySetInnerHTML={{ __html: kcSanitize(p.displayName) }} />
                                     </a>
                                 </li>
                             ))}
@@ -181,13 +198,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                             <div className="akzhol-form-options">
                                 {realm.rememberMe && !usernameHidden && (
                                     <label className="akzhol-remember">
-                                        <input
-                                            tabIndex={5}
-                                            id="rememberMe"
-                                            name="rememberMe"
-                                            type="checkbox"
-                                            defaultChecked={!!login.rememberMe}
-                                        />
+                                        <input tabIndex={5} id="rememberMe" name="rememberMe" type="checkbox" defaultChecked={!!login.rememberMe} />
                                         <span>{msg("rememberMe")}</span>
                                     </label>
                                 )}

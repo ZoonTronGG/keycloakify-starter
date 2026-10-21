@@ -293,6 +293,10 @@ body.login-pf-page {
         background-color 0.15s ease,
         border-color 0.15s ease;
 }
+.akzhol-social-btn--pending {
+    opacity: 0.6;
+    pointer-events: none;
+}
 .akzhol-social-btn:hover:not(:disabled) {
     background: #00000008;
     border-color: #bdbdbd;
