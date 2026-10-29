@@ -21,6 +21,8 @@ const { useI18n, ofTypeI18n } = i18nBuilder
                 "Вход занял слишком много времени или был открыт в другом окне. Продолжите вход или начните его заново.",
             pageExpiredContinue: "Продолжить вход",
             pageExpiredRestart: "Начать вход заново",
+            // Browser tab title: the brand, not the realm's displayName ("akzhol").
+            loginTitle: "Вход в Akzhol",
             loginAccountTitle: "Вход в учётную запись",
             welcomeMessage: "Добро пожаловать в Akzhol!",
             "identity-provider-login-label": "Или войдите через",
@@ -37,6 +39,7 @@ const { useI18n, ofTypeI18n } = i18nBuilder
                 "Signing in took too long or was opened in another window. Continue signing in or start over.",
             pageExpiredContinue: "Continue signing in",
             pageExpiredRestart: "Start over",
+            loginTitle: "Sign in to Akzhol",
             loginAccountTitle: "Sign in to your account",
             welcomeMessage: "Welcome to Akzhol!",
             "identity-provider-login-label": "Or sign in with",

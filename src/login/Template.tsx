@@ -30,9 +30,14 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     const { msg, msgStr, currentLanguage, enabledLanguages } = i18n;
     const { realm, auth, url, message, isAppInitiatedAction } = kcContext;
 
+    // Non-English texts load after the first render (i18n.isFetchingTranslations), so the tab
+    // title follows the resolved text instead of keeping the English one from the first render.
+    // The brand comes from the theme's loginTitle, not from the realm's displayName.
+    const title = documentTitle ?? msgStr("loginTitle");
+
     useEffect(() => {
-        document.title = documentTitle ?? msgStr("loginTitle", kcContext.realm.displayName);
-    }, []);
+        document.title = title;
+    }, [title]);
 
     useSetClassName({
         qualifiedName: "html",
