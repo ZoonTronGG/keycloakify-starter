@@ -16,6 +16,16 @@
 >    + `docker run … -v keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
 >    <img> start-dev --import-realm` (гоча: resetPasswordAllowed в export=false, включать kcadm'ом).
 >
+> **Языки.** Тексты вшиваются в JS при сборке, правка `messages_*.properties` ничего не меняет:
+>
+> - русский: `src/login/i18n.ruBaseFill.ts` (чего нет в базовом `ru`) и `src/login/i18n.ts`; ключ без
+>   русского роняет `tsc`;
+> - казахский: `src/login/i18n.kk.ts` (весь набор) и `kk` в `src/login/i18n.ts` (строки самой темы);
+> - выбор языка на странице появляется, когда он включён в realm: Realm settings → Localization →
+>   Supported locales (`kk` рядом с `ru`). Без этого тема остаётся только русской;
+> - письма отдельно: `src/email/messages`. Казахских там нет: при `ru` как языке realm по умолчанию
+>   такие письма приходят на русском.
+>
 > Keycloak-инвариант: поле логина обязано POSTить `name="username"` (как бы ни называлось визуально),
 > ошибки полей Keycloak вешает на `username`/`password` — биндить existsError туда.
 > Постмортемы: vault `40-retros/2026-07-08-*`, `2026-07-09-*`.
