@@ -6,5 +6,9 @@
         "moduleResolution": "bundler",
         "allowSyntheticDefaultImports": true
     },
-    "include": ["vite.config.ts"]
+    "include": [
+        "vite.config.ts",
+        "src/login/i18n.server.ts",
+        "src/login/i18n.ruFeatureFill.ts"
+    ]
 }

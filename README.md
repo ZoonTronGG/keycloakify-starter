@@ -18,9 +18,12 @@
 >
 > **Языки.** Тексты вшиваются в JS при сборке, правка `messages_*.properties` ничего не меняет:
 >
-> - русский: `src/login/i18n.ruBaseFill.ts` (чего нет в базовом `ru`) и `src/login/i18n.ts`; ключ без
->   русского роняет `tsc`;
+> - русский: `src/login/i18n.ruBaseFill.ts` и `i18n.ruFeatureFill.ts` (чего нет в базовом `ru`) и
+>   `src/login/i18n.ts`; ключ без русского роняет `tsc`;
 > - казахский: `src/login/i18n.kk.ts` (весь набор) и `kk` в `src/login/i18n.ts` (строки самой темы);
+> - часть строк говорит сам Keycloak, а не страница: названия способов входа, ошибки, заголовки после
+>   письма. Их берёт из `messages_*.properties` в JAR, недостающее туда дописывает сборка из
+>   `src/login/i18n.server.ts`;
 > - выбор языка на странице появляется, когда он включён в realm: Realm settings → Localization →
 >   Supported locales (`kk` рядом с `ru`). Без этого тема остаётся только русской;
 > - письма отдельно: `src/email/messages`. Казахских там нет: при `ru` как языке realm по умолчанию

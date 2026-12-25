@@ -3,7 +3,10 @@ import { i18nBuilder } from "keycloakify/login";
 import enBase from "keycloakify/login/i18n/messages_defaultSet/en";
 import type ruBase from "keycloakify/login/i18n/messages_defaultSet/ru";
 import type { ThemeName } from "../kc.gen";
-import { ruBaseFill } from "./i18n.ruBaseFill";
+import { ruBaseFill as ruRealmFill } from "./i18n.ruBaseFill";
+import { ruFeatureFill } from "./i18n.ruFeatureFill";
+
+const ruBaseFill = { ...ruRealmFill, ...ruFeatureFill };
 
 /** The same keys in English, taken from the stock bundle so `en` stays exactly as before. */
 const enBaseFill = Object.fromEntries(
